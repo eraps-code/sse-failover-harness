@@ -1,0 +1,26 @@
+write strategy      first model      tries decide ms  text          error surfaced
+----------------------------------------------------------------------------------------------
+whole status_only   error_first      1     480        ""            in-band error after commit
+whole status_only   role_then_error  1     449        ""            in-band error after commit
+whole status_only   silent           1     1534       ""            stream:undefined
+whole status_only   healthy          1     450        "Hello world" -
+whole peek_data     error_first      2     878        "Hello world" -
+whole peek_data     role_then_error  1     436        ""            in-band error after commit
+whole peek_data     silent           2     1946       "Hello world" HUNG (hard timeout, no failover)
+whole peek_data     healthy          1     418        "Hello world" -
+whole peek_content  error_first      2     873        "Hello world" -
+whole peek_content  role_then_error  2     866        "Hello world" -
+whole peek_content  silent           2     1350       "Hello world" ttft timeout
+whole peek_content  healthy          1     463        "Hello world" -
+7B    status_only   error_first      1     466        ""            in-band error after commit
+7B    status_only   role_then_error  1     436        ""            in-band error after commit
+7B    status_only   silent           1     1503       ""            stream:undefined
+7B    status_only   healthy          1     414        "Hello world" -
+7B    peek_data     error_first      2     820        "Hello world" -
+7B    peek_data     role_then_error  1     435        ""            in-band error after commit
+7B    peek_data     silent           2     2365       "Hello world" HUNG (hard timeout, no failover)
+7B    peek_data     healthy          1     430        "Hello world" -
+7B    peek_content  error_first      2     860        "Hello world" -
+7B    peek_content  role_then_error  2     870        "Hello world" -
+7B    peek_content  silent           2     1338       "Hello world" ttft timeout
+7B    peek_content  healthy          1     427        "Hello world" -
